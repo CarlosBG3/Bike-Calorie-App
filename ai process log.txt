@@ -1,0 +1,242 @@
+====================================================================
+AI PROCESS LOG
+Bike Calorie Tracker
+====================================================================
+
+File:            ai process log.txt
+Project folder:  C:\Users\carlo\bike-calorie-tracker
+Session date:    December 13, 2026 (approx. 9:25 PM - 10:05 PM)
+Log written by:  AI assistant on request of the project owner
+Purpose:         Record of how AI was used to build the app, including
+                 prompts, decisions, commands, and verification.
+
+--------------------------------------------------------------------
+1. TOOLING AND ENVIRONMENT
+--------------------------------------------------------------------
+
+AI agent:        OpenCode (desktop coding agent harness)
+Model:           DeepSeek V4.1 Flash Free (provider: opencode)
+Platform:        Windows (DESIGN-48LF9AT style machine, user: carlo)
+Shell:           PowerShell
+App stack:       Expo SDK 57, React Native 0.86.3, React 19.2.3,
+                 expo-router (file-based routing), TypeScript.
+Source app:      C:\Users\carlo\TECH-3620-FALL-2026\habit-tracker
+                 (an Expo Router habit tracker used as the starting point)
+Target folder:   C:\Users\carlo\bike-calorie-tracker
+
+AI was used for: code reading, file scaffolding, screen rewrites, theme
+design, debugging layout issues, verification (typecheck, lint, web
+export, headless-browser screenshots), and this log.
+
+--------------------------------------------------------------------
+2. USER REQUESTS (VERBATIM)
+--------------------------------------------------------------------
+
+Request 1:
+"I want the forlder to be renamed to bike calorie traker app"
+
+Request 2:
+"I want the file to be remodeled to be a bike tracker app instead. The
+app is designed for being a habit tracker so I want to reuse assets to
+be a bike calorie tracker instead and making the coloring uniform to
+green and red. Nothing fancy and can be hard coded for simplicity but
+should reuse assets already in place"
+
+Request 3 (answering a clarifying question about where to build):
+"Work in bike-calorie-tracker folder"
+
+Request 4:
+"switch to planning"
+
+Request 5:
+"i need an ai process log as a text file stored in the bike calorie
+file titled ai process log"
+
+--------------------------------------------------------------------
+3. CHRONOLOGICAL PROCESS
+--------------------------------------------------------------------
+
+Step 1 - Locate the folder to rename
+  Inspected C:\Users\carlo and found \bike-calorie-tracker. Inspected
+  its contents: it was an unmodified Expo starter template (default
+  App.tsx, no screens, git repo with no commits).
+
+Step 2 - Attempted the rename (not completed)
+  Checked running processes and file handles. VS Code was running.
+  Attempted:
+      rename folder -> "bike-calorie tracker app" (kebab-case)
+  Result: "Access to the path ... is denied."
+  Investigated: folder permissions (icacls) allowed full control for
+  the user; Windows Restart Manager found no locking process; the
+  folder was not read-only or a reparse point. Could not identify the
+  exact holder; a running VS Code window / its Codex extension was the
+  most likely cause. Rename left pending.
+
+Step 3 - Scope change from the user
+  User clarified the goal was not a rename but a remodel: turn the
+  habit tracker app into a bike calorie tracker, reusing existing
+  assets, with a uniform green and red palette, hardcoded data.
+
+Step 4 - Found the real app
+  The bike-calorie-tracker folder contained only the default template,
+  so searched the machine:
+      C:\Users\carlo\TECH-3620-FALL-2026\habit-tracker  <- real app
+      C:\Users\carlo\Downloads\Bike\...                 <- downloaded copy
+  Inspected the live habit-tracker app: Expo Router with route files
+  src/app/(app)/index.tsx, today.tsx, weekly.tsx, stats.tsx,
+  explore.tsx, settings.tsx; shared components (themed text/view,
+  screen template, native/web tab bars); Expo SDK 57.
+
+  Asked the user where to build; the user selected:
+      "Work in bike-calorie-tracker folder"
+
+Step 5 - Staged the starting code
+  Copied habit-tracker source/assets/config into bike-calorie-tracker,
+  EXCLUDING node_modules, .git, dist, .expo, .claude, and the other
+  project's AGENTS.md (robocopy /E /XD ... /XF AGENTS.md).
+  Removed the template's App.tsx and index.ts (expo-router does not
+  use them), deleted its old node_modules (Expo 52 template install),
+  and copied the habit-tracker node_modules (Expo 57 stack, ~462 MB)
+  so dependencies matched the copied package.json.
+
+Step 6 - Design decisions
+  - Reuse, do not rebuild: kept the habit tracker's routing, themed
+    components, ScreenTemplate, tab bars, and asset files.
+  - Palette: green = progress/goals, red = shortfall/attention.
+    Light and dark variants defined once in src/constants/theme.ts
+    and consumed everywhere through useTheme().
+  - Data: no backend and no state. All rides, rider profile, weekly
+    totals and goals live in src/constants/rides.ts.
+  - Screens: renamed the habit screens to Ride, Log, Week, Stats,
+    Settings. Removed the unused Explore tab and the sign-in form.
+  - Tabs: native tabs use platform symbols (bicycle, list, calendar,
+    chart, gear); web tab pill keeps the same five entries.
+  - Branding assets (icon, splash, favicon) are the existing images
+    from the habit tracker, recolored at the code level where possible
+    (splash background and animated icon gradient changed from Expo
+    blue to green).
+
+Step 7 - Screens written
+  src/app/(app)/index.tsx   Ride: 412 kcal hero card, daily goal bar
+                            (412 of 600, 188 left in red), today's
+                            ride rows, "Open ride log" button.
+  src/app/(app)/today.tsx   Log: today's ride, weekly totals, five
+                            recent rides, disabled manual entry row.
+  src/app/(app)/weekly.tsx  Week: week totals, weekly goal bar
+                            (61.2 of 100 km), day rows colored green
+                            at >= 10 km and red otherwise.
+  src/app/(app)/stats.tsx   Stats: all-time totals (18 rides,
+                            264.8 km, 7,420 kcal), best day, goals.
+  src/app/(app)/settings.tsx Settings: read-only rider profile,
+                            goals, about, and a red demo notice.
+
+Step 8 - Supporting code
+  src/constants/theme.ts        green/red palette, spacing, fonts
+  src/constants/rides.ts        hardcoded ride data + helpers
+  src/components/goal-bar.tsx   thin progress bar (new)
+  src/components/screen-template.tsx  added green/red "tone" to rows
+  src/components/app-tabs.tsx        five native tabs, green accents
+  src/components/app-tabs.web.tsx    "Bike Calories" web tab pill
+  app.json                      name "Bike Calorie Tracker", slug,
+                                scheme, green splash background
+  package.json                  renamed package, added typecheck
+  README.md                     rewritten for this app
+  Deleted: explore.tsx, web-badge.tsx, hint-row.tsx, external-link.tsx,
+           src/components/ui/collapsible.tsx, scripts/, CLAUDE.md
+
+Step 9 - Verification
+  Commands run in the project folder:
+      npx tsc --noEmit              -> clean (exit 0)
+      npx expo lint                 -> clean (exit 0)
+      npx expo export -p web        -> success, routes /, /today,
+                                       /weekly, /stats, /settings
+  Rendered the exported site and captured screenshots at a 430 px
+  phone viewport in light and dark mode using headless Microsoft Edge
+  driven over the Chrome DevTools Protocol. All five screens checked
+  visually.
+
+Step 10 - Issues found and fixed during verification
+  a) Content appeared clipped at 430 px in raw headless screenshots.
+     Measured the real page width via a DevTools Protocol script:
+     document.scrollWidth was 430 and no element overflowed, so the
+     clipping was a headless window-size artifact, not an app bug.
+     The original habit tracker showed the same artifact, confirming
+     it was pre-existing tooling behavior. Content container styles
+     were still tightened to flex:1 + alignSelf:stretch.
+  b) "Open ride log" rendered as invisible white text with no green
+     background. Cause: the button was wrapped in expo-router's
+     <Link asChild>, which dropped the Pressable style. Fixed by using
+     a plain Pressable with router.push('/today').
+  c) Buttons/labels: stats row read "52% of 2500" and was changed to
+     "52% of 2500 kcal"; the web tab pill was tightened so all five
+     tabs fit; the CTA gained margin so it no longer touched the card
+     above it.
+  d) Lint error in the copied template hook
+     src/hooks/use-color-scheme.web.ts: setState called synchronously
+     in useEffect. Rewrote it with useSyncExternalStore (server
+     snapshot light, client snapshot hydrated) so static rendering
+     stays correct and lint passes.
+  e) expo lint auto-added eslint and eslint-config-expo; the first run
+     failed to resolve the freshly installed module, a re-run passed.
+
+--------------------------------------------------------------------
+4. AI CONTRIBUTION SUMMARY
+--------------------------------------------------------------------
+
+Written or rewritten by AI:
+  - All five route screens.
+  - theme.ts color palette and rides.ts hardcoded data/helpers.
+  - goal-bar.tsx, updated screen-template.tsx tone support.
+  - Both tab bar implementations and the splash color changes.
+  - app.json, package.json, README.md updates.
+  - The use-color-scheme.web.ts hook fix.
+
+Reused from the existing habit tracker (not AI-authored):
+  - Expo Router structure, _layout.tsx, themed-text/themed-view,
+    ScreenTemplate layout base, animated splash overlay, global.css,
+    TypeScript/Expo configuration, and all image assets in assets/.
+
+Human decisions:
+  - Which project to remodel and where to build it.
+  - Green and red as the only accent colors.
+  - Keep everything hardcoded and simple.
+
+--------------------------------------------------------------------
+5. KNOWN LIMITATIONS / OPEN ITEMS
+--------------------------------------------------------------------
+
+1. Folder rename is still pending. Renaming
+   C:\Users\carlo\bike-calorie-tracker to the requested name failed
+   with "Access denied" while VS Code (and its Codex extension) was
+   running. No permissions or file-lock cause was found. Close VS Code
+   and retry the rename.
+2. App icon, splash image and favicon are still the stock Expo images
+   (blue artwork). They can be swapped for bike-themed artwork later
+   without touching screen code.
+3. All data is hardcoded; nothing is saved. There is no manual ride
+   entry, no persistence, and no calorie calculation formula.
+4. Only the web build was visually verified. Native iOS/Android were
+   type-checked and linted but not run on a device or simulator.
+5. The repository has no commits yet. Some template files are staged
+   in git (App.tsx and index.ts show as added-then-deleted). Running
+   "git add -A" and making an initial commit would give a clean
+   baseline.
+
+--------------------------------------------------------------------
+6. COMMANDS REFERENCE
+--------------------------------------------------------------------
+
+Run the app:
+    npm install
+    npm start            (or: npx expo start --web)
+
+Quality checks:
+    npm run typecheck    (tsc --noEmit)
+    npm run lint         (expo lint)
+
+Build a static web bundle:
+    npx expo export -p web
+
+====================================================================
+End of log.
+====================================================================
